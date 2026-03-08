@@ -1,0 +1,64 @@
+### User Service via Gateway
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Rahul",
+    "email": "rahul@gmail.com",
+    "password": "password123"
+}
+
+###
+
+### Product Service via Gateway
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+    "name": "iPhone 15",
+    "description": "Latest Apple iPhone",
+    "price": 999.99,
+    "stock": 100,
+    "category": "ELECTRONICS"
+}
+
+###
+
+### Order Service via Gateway
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+    "userId": 1,
+    "productId": 1,
+    "quantity": 2
+}
+
+###
+
+### Get All Products via Gateway
+GET http://localhost:8080/api/products
+
+###
+
+### Get All Orders via Gateway
+GET http://localhost:8080/api/orders
+```
+
+---
+
+## How Routing Works
+```
+Request hits Gateway (8080):
+GET http://localhost:8080/api/products
+
+Gateway checks routes:
+→ /api/users/**    → 8081
+→ /api/products/** → 8082 ← matches!
+→ /api/orders/**   → 8083
+
+Gateway forwards to:
+GET http://localhost:8082/api/products
+
+Response comes back through Gateway
+Client never knows about 8082! ✅
