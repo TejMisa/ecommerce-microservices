@@ -1,0 +1,64 @@
+### Add Product
+POST http://localhost:8082/api/products
+Content-Type: application/json
+
+{
+    "name": "iPhone 15",
+    "description": "Latest Apple iPhone",
+    "price": 999.99,
+    "stock": 100,
+    "category": "ELECTRONICS"
+}
+
+### Add Another Product
+POST http://localhost:8082/api/products
+Content-Type: application/json
+
+{
+    "name": "Nike Shoes",
+    "description": "Running shoes",
+    "price": 149.99,
+    "stock": 50,
+    "category": "SPORTS"
+}
+
+### Get All Products
+GET http://localhost:8082/api/products
+
+### Get Product By ID
+GET http://localhost:8082/api/products/1
+
+### Get By Category
+GET http://localhost:8082/api/products/category/ELECTRONICS
+
+### Search Products
+GET http://localhost:8082/api/products/search?keyword=iphone
+
+### Get Under Price
+GET http://localhost:8082/api/products/filter/price?maxPrice=500
+
+### Get In Stock
+GET http://localhost:8082/api/products/filter/instock
+
+### Update Product
+PUT http://localhost:8082/api/products/1
+Content-Type: application/json
+
+{
+    "price": 899.99,
+    "stock": 150
+}
+
+### Delete Product
+DELETE http://localhost:8082/api/products/2
+
+### Test Validation Error
+POST http://localhost:8082/api/products
+Content-Type: application/json
+
+{
+    "name": "",
+    "price": -10,
+    "stock": null,
+    "category": "ELECTRONICS"
+}

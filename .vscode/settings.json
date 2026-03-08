@@ -1,0 +1,5 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "files.autoSave": "onFocusChange",
+    "java.configuration.updateBuildConfiguration": "interactive"
+}
